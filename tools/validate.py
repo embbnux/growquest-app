@@ -60,7 +60,7 @@ for code,t in locales.items():
     assert doc.lang==t['lang'] and doc.images==6,f'Home incomplete: {code}'
     for link in ['https://apps.apple.com/app/6756180778','https://github.com/embbnux/growquest-app/issues/new']:
         assert link in doc.links,f'Existing external link lost: {code}'
-    assert t['soon'] in p.read_text() and t['release_note'] in p.read_text()
+    assert t['release_badge'] in p.read_text() and t['release_note'] in p.read_text()
     if code=='zh':
         assert not re.search(r'Apple Intelligence|Private Cloud Compute|智能解析|\bAI\b',p.read_text()),'Simplified Chinese marketing must follow D3'
 print(f'PASS: {len(pages)} HTML pages; {len(locales)} languages; stable routes, links, fragments, image metadata, release labels and privacy-copy regression checks.')
